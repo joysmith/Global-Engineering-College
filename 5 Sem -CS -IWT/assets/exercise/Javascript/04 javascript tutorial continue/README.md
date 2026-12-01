@@ -31,12 +31,6 @@
 
 #### 71. [forEach](#71)
 
-#### 72. [map](#72)
-
-#### 73. [filter](#73)
-
-#### 74. [find](#74)
-
 <br>
 
 
@@ -547,115 +541,6 @@ people.forEach(showPerson);
 people.forEach(function (item) {
   console.log(item.position.toUpperCase());
 });
-```
-
-<br>
-
-## map <a id='72'></a>
-
-- index.html (same template id=55)
-- app.js
-
-```js
-// map
-// does return a new array
-// does not change size of original array
-// uses values from original array when making new one
-
-const people = [
-  { name: "bob", age: 20, position: "developer" },
-  { name: "peter", age: 25, position: "designer" },
-  { name: "susy", age: 30, position: "the boss" },
-  { name: "anna", age: 35, position: "the boss" },
-];
-
-const ages = people.map(function (person) {
-  return person.age + 20;
-});
-
-const newPeople = people.map(function (person) {
-  return {
-    firstName: person.name.toUpperCase(),
-    oldAge: person.age + 20,
-  };
-});
-
-const names = people.map(function (person) {
-  return `<h1>${person.name}</h1>`;
-});
-
-document.body.innerHTML = names.join("");
-
-console.log(names);
-```
-
-<br>
-
-## filter <a id='73'></a>
-
-- index.html (same template id=55)
-- app.js
-
-```js
-// filter
-// does return a new array
-// can manipulate the size of new array
-// returns based on condition
-
-const people = [
-  { name: "bob", age: 20, position: "developer" },
-  { name: "peter", age: 25, position: "designer" },
-  { name: "susy", age: 30, position: "the boss" },
-  { name: "anna", age: 35, position: "the boss" },
-];
-
-const youngPeople = people.filter(function (person) {
-  return person.age <= 25;
-});
-console.log(youngPeople);
-
-const developers = people.filter(function (person) {
-  return person.position === "developer";
-});
-
-console.log(developers);
-```
-
-<br>
-
-## find <a id='74'></a>
-
-- index.html (same template id=55)
-- app.js
-
-```js
-// find
-// returns single instance - (in this case object)
-// returns first match, if no match undefined
-// great for getting unique value
-
-const people = [
-  { name: "bob", age: 20, position: "developer", id: 1 },
-  { name: "peter", age: 25, position: "designer", id: 2 },
-  { name: "susy", age: 30, position: "the boss", id: 3 },
-  { name: "anna", age: 35, position: "the boss", id: 4 },
-];
-
-// case 1: list of string
-const names = ["bob", "peter", "susy"];
-console.log(
-  names.find(function (name) {
-    // return name === "zelda";
-    return name === "bob";
-  })
-);
-
-// case 2: list of object
-const person = people.find(function (person) {
-  return person.id === 3;
-});
-
-console.log(person);
 ```
 
 <br>
