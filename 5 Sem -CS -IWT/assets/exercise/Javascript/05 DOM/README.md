@@ -1,8 +1,8 @@
 | Index                                                                    | Index                                                |
 | ------------------------------------------------------------------------ | ---------------------------------------------------- |
-| 88. [DOM - Intro](#88)                                                   | 108. [Change CSS with style property](#108)          |
-| 89. [DOM - General Concepts](#89)                                        | 109. [Events Overview](#109)                         |
-| 90. [Window and Document Overview](#90)                                  | 110. [Click Event](#110)                             |
+|                                                   | 108. [Change CSS with style property](#108)          |
+|                                      | 109. [Events Overview](#109)                         |
+|                                | 110. [Click Event](#110)                             |
 | 91. [Get Element By ID](#91)                                             | 111. [Function Reference](#111)                      |
 | 92. [Get Elements By Tag Name](#92)                                      | 112. [Mouse Events](#112)                            |
 | 93. [Get Element By Class Name](#93)                                     | 113. [Key Events](#113)                              |
@@ -20,22 +20,6 @@
 | 105. [prepend innerText](#105)                                           | 125. [Events - "scroll"](#125)                       |
 | 106. [remove removeChild](#106)                                          | 126. [Width, Height, GetBoundingClientRect](#126)    |
 | 107. [innerHTML and textContent](#107)                                   | 127. [Events - "resize"](#127)                       |
-
-<br>
-
-## 88. DOM - Intro <a id='88'></a>
-
-<br>
-
-## 89. DOM - General Concept <a id='89'></a>
-
-<br>
-
-## 90. Window and Document Overvie <a id='90'></a>
-
-<br>
-
-## 91. Get Element By Id <a id='91'></a>
 
 <br>
 
