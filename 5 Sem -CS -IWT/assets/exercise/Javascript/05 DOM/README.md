@@ -13,9 +13,9 @@
 |  | 118. [Forms](#118)                                   |
 |                                         | 119. [Local Storage](#119)                           |
 |                              | 120. [Local Storage With Multiple Values](#120)      |
-|                                    | 121. [setTimeout](#121)                              |
-|                | 122. [setInterval](#122)                             |
-|                                                | 123. [Events - "DOMContentLoaded"](#123)             |
+|                                    |                             |
+|                |                            |
+|                                                |             |
 |                                               | 124. [Events - "load"](#124)                         |
 |                                          | 125. [Events - "scroll"](#125)                       |
 |                                         | 126. [Width, Height, GetBoundingClientRect](#126)    |
@@ -943,23 +943,7 @@ window.addEventListener("click", showBubbling, { capture: true });
 
 <br>
 
-## 117. Event Propagation Example <a id='117'></a>
 
-- index.html
-
-```html
-
-```
-
----
-
-- app.js
-
-```js
-
-```
-
-<br>
 
 ## 118. Forms <a id='118'></a>
 
@@ -1171,59 +1155,6 @@ localStorage.setItem("fruits", JSON.stringify(fruits));
 
 <br>
 
-## 121. setTimeout <a id='121'></a>
-
-- index.html
-
-```html
-
-```
-
----
-
-- app.js
-
-```js
-
-```
-
-<br>
-
-## 122. setInterval <a id='122'></a>
-
-- index.html
-
-```html
-
-```
-
----
-
-- app.js
-
-```js
-
-```
-
-<br>
-
-## 123. Events - "DOMContentLoaded" <a id='123'></a>
-
-- index.html
-
-```html
-
-```
-
----
-
-- app.js
-
-```js
-
-```
-
-<br>
 
 ## 124. Events - "load" <a id='124'></a>
 
