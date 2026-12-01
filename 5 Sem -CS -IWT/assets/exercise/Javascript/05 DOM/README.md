@@ -7,19 +7,19 @@
 | 92. [Get Elements By Tag Name](#92)                                      | 112. [Mouse Events](#112)                            |
 | 93. [Get Element By Class Name](#93)                                     | 113. [Key Events](#113)                              |
 | 94. [Query Selector and Query Selector ALL](#94)                         | 114. [Event Object](#114)                            |
-| 95. [Navigate the DOM - Children](#95)                                   | 115. [CurrentTarget vs Target](#115)                 |
-| 96. [Navigate the DOM - parentElement](#96)                              | 116. [Event Propagation - Bubbling- Capturing](#116) |
-| 97. [Navigate the DOM - nextSibling, previousSibling](#97)               | 117. [Event Propagation Example](#117)               |
-| 98. [Navigate the DOM - nextElementSibling, previousElementSibling](#98) | 118. [Forms](#118)                                   |
-| 99. [textContent nodeValue](#99)                                         | 119. [Local Storage](#119)                           |
-| 100. [getAttribute() setAttribute()](#100)                               | 120. [Local Storage With Multiple Values](#120)      |
-| 101. [classList and className](#101)                                     | 121. [setTimeout](#121)                              |
-| 102. [createElement - createTextNode - appendChild](#102)                | 122. [setInterval](#122)                             |
-| 103. [insertBefore](#103)                                                | 123. [Events - "DOMContentLoaded"](#123)             |
-| 104. [replaceChild](#104)                                                | 124. [Events - "load"](#124)                         |
-| 105. [prepend innerText](#105)                                           | 125. [Events - "scroll"](#125)                       |
-| 106. [remove removeChild](#106)                                          | 126. [Width, Height, GetBoundingClientRect](#126)    |
-| 107. [innerHTML and textContent](#107)                                   | 127. [Events - "resize"](#127)                       |
+|                                 | 115. [CurrentTarget vs Target](#115)                 |
+|                            | 116. [Event Propagation - Bubbling- Capturing](#116) |
+|               | 117. [Event Propagation Example](#117)               |
+|  | 118. [Forms](#118)                                   |
+|                                         | 119. [Local Storage](#119)                           |
+|                              | 120. [Local Storage With Multiple Values](#120)      |
+|                                    | 121. [setTimeout](#121)                              |
+|                | 122. [setInterval](#122)                             |
+|                                                | 123. [Events - "DOMContentLoaded"](#123)             |
+|                                               | 124. [Events - "load"](#124)                         |
+|                                          | 125. [Events - "scroll"](#125)                       |
+|                                         | 126. [Width, Height, GetBoundingClientRect](#126)    |
+|                                   | 127. [Events - "resize"](#127)                       |
 
 <br>
 
@@ -336,133 +336,6 @@ console.log(last.nextSibling.nextSibling);
 
 <br>
 
-## 98. Navigate the DOM - nextElementSibling, previousElementSibling <a id='98'></a>
-
-- index.html
-
-```html
-
-```
-
----
-
-- app.js
-
-```js
-
-```
-
-<br>
-
-## 99. textContent nodeValue <a id='99'></a>
-
-- index.html
-
-```html
-
-```
-
----
-
-- app.js
-
-```js
-
-```
-
-<br>
-
-## 100. getAttribute() setAttribute() <a id='100'></a>
-
-- index.html
-
-```html
-
-```
-
----
-
-- app.js
-
-```js
-
-```
-
-<br>
-
-## 101. classList and className <a id='101'></a>
-
-- index.html
-
-```html
-
-```
-
----
-
-- app.js
-
-```js
-
-```
-
-<br>
-
-## 102. createElement - createTextNode - appendChild <a id='102'></a>
-
-- index.html
-
-```html
-
-```
-
----
-
-- app.js
-
-```js
-
-```
-
-<br>
-
-## 103. insertBefore <a id='103'></a>
-
-- index.html
-
-```html
-
-```
-
----
-
-- app.js
-
-```js
-
-```
-
-<br>
-
-## 104. replaceChild <a id='104'></a>
-
-<br>
-
-## 105. prepend innerText <a id='105'></a>
-
-<br>
-
-## 106. remove removeChild <a id='106'></a>
-
-<br>
-
-## 107. innerHTML and textContent <a id='107'></a>
-
-<br>
-
-## 108. Change CSS with style property <a id='108'></a>
-
-<br>
 
 ## 109. Events Overview <a id='109'></a>
 
