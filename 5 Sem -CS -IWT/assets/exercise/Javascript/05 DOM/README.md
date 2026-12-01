@@ -15,6 +15,11 @@
 
 <br>
 
+
+<img src="./html_dom_tree.gif" width="700">
+
+
+
 ## 92. Get Elements By Tag Name <a id='92'></a>
 
 - index.html
