@@ -3,7 +3,7 @@
 |                                                   | 108. [Change CSS with style property](#108)          |
 |                                      | 109. [Events Overview](#109)                         |
 |                                | 110. [Click Event](#110)                             |
-| 91. [Get Element By ID](#91)                                             | 111. [Function Reference](#111)                      |
+|                                             | 111. [Function Reference](#111)                      |
 | 92. [Get Elements By Tag Name](#92)                                      | 112. [Mouse Events](#112)                            |
 | 93. [Get Element By Class Name](#93)                                     | 113. [Key Events](#113)                              |
 | 94. [Query Selector and Query Selector ALL](#94)                         | 114. [Event Object](#114)                            |
