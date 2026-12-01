@@ -269,9 +269,7 @@ console.log(result.lastChild);
 
 <br>
 
-## 96. Navigate the DOM - parentElement <a id='96'></a>
 
-<br>
 
 ## 97. Navigate the DOM - nextSibling, previousSibling <a id='97'></a>
 
