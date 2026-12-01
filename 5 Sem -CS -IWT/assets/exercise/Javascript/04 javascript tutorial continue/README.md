@@ -1,4 +1,3 @@
-#### 55. [Connecting The Dots](#55)
 
 #### 56. [String Properties and Methods](#56)
 
@@ -38,37 +37,8 @@
 
 #### 74. [find](#74)
 
-#### 75. [reduce](#75)
-
-#### 76. [Array Challenge - Intro](#76)
-
-#### 77. [Array Challenge - Setup Data](#77)
-
-#### 78. [Array Challenge - Multiple Files](#78)
-
-#### 79. [Array Challenge - Map](#79)
-
-#### 80. [Array Challenge - Filter](#80)
-
-#### 81. [Array Challenge - Filter Alternative Syntax](#81)
-
-#### 82. [Array Challenge - Find](#82)
-
-#### 83. [Array Challenge - Reduce #1](#83)
-
-#### 84. [Square Bracket Notation](#84)
-
-#### 85. [Array Challenge - Reduce #2](#85)
-
-#### 86. [Math Object](#86)
-
-#### 87. [Date Object](#87)
-
 <br>
 
-## Connecting The Dots <a id='55'></a>
-
-<br>
 
 ## String Properties and Methods <a id='56'></a>
 
@@ -107,7 +77,7 @@
 // String properties and methods
 // wrapper String Object, don't memorize methods
 
-let text = " Peter Jordan";
+let text = " Tony Stark";
 let result = text.length;
 console.log(result);
 
@@ -149,7 +119,7 @@ console.log(text.slice(-3));
 // Interpolation ${} - insert expression(value)
 
 // old way
-const name = "john";
+const name = "Batman";
 const age = 25;
 const sentence = "Hey it's " + name + " and he is " + age + " years old";
 
@@ -187,7 +157,7 @@ Strings #8
 //   const fullName = `${firstName} ${lastName}`;
 //   return fullName.toUpperCase();
 // }
-// console.log(fullName('john', 'smith'));
+// console.log(fullName('Bat', 'man'));
 
 function fullName({ firstName, lastName }) {
   const fullName = `${firstName} ${lastName}`;
@@ -195,7 +165,7 @@ function fullName({ firstName, lastName }) {
 }
 
 // refactor: pass input in any order
-console.log(fullName({ lastName: "jordan", firstName: "peter" }));
+console.log(fullName({ lastName: "joy", firstName: "peter" }));
 ```
 
 <br>
@@ -207,7 +177,7 @@ console.log(fullName({ lastName: "jordan", firstName: "peter" }));
 
 ```js
 // Array Properties and Methods
-let names = ["john", "bobo", "barry", "olga", "ben"];
+let names = ["Ironman", "Thor", "Spiderman", "Black Panther", "Dr Doom"];
 
 //length: how to get length of an array
 console.log(names.length);
@@ -222,8 +192,8 @@ console.log(allNames);
 console.log(allNames.reverse());
 
 //unshift: how to add item at the beginning of array
-allNames.unshift("susy");
-allNames.unshift("anna");
+allNames.unshift("hulk");
+allNames.unshift("Capt America");
 console.log(allNames);
 
 //shift: how to remove item at the beginning of array
@@ -261,8 +231,8 @@ console.log(allNames);
 ```js
 // Arrays and for loop
 
-const names = ["anna", "susy", "bob"];
-const lastName = "shakeandbake";
+const names = ["ironman", "Batman", "superman"];
+const lastName = "Avenger";
 let newArray = [];
 
 //for loop
@@ -283,9 +253,6 @@ console.log(newArray);
 
 <br>
 
-## Exercise - Calculate Total <a id='61'></a>
-
-<br>
 
 ## Value vs Reference <a id='62'></a>
 
@@ -419,8 +386,8 @@ value ? console.log("value is true") : console.log("value is false");
 // can be accesss anywhere in the program
 // Gotchas : name collisions, modify by mistake
 
-let name = "bobo";
-name = "peter";
+let name = "iron";
+name = "man";
 
 // modify name-var in functional block
 function calculate() {
@@ -457,10 +424,10 @@ console.log(`my name is ${name} and I'm awesome`);
 // can not be access from outside code blocks
 // if - NOT VAR
 
-let name = "bobo";
+let name = "bat";
 
 function calculate() {
-  const name = "john";
+  const name = "man";
   const age = 25;
   // code goes here
 
@@ -472,11 +439,11 @@ calculate();
 console.log(becomesGlobal);
 
 if (true) {
-  const name = "john";
+  const name = "Joy";
 }
 
 {
-  const name = "john";
+  const name = "Peter";
   const special = "special";
 }
 console.log(special);
@@ -565,8 +532,8 @@ for (let i = 0; i < numbers.length; i++) {
 // In 1-named function, 2-anonymous function setup, we are not invoking() function.
 
 const people = [
-  { name: "bob", age: 20, position: "developer" },
-  { name: "peter", age: 25, position: "designer" },
+  { name: "Arpit", age: 20, position: "developer" },
+  { name: "Prateek", age: 25, position: "designer" },
   { name: "susy", age: 30, position: "the boss" },
 ];
 
@@ -690,71 +657,5 @@ const person = people.find(function (person) {
 
 console.log(person);
 ```
-
-<br>
-
-## reduce <a id='75'></a>
-
-- index.html (same template id=55)
-- app.js
-
-```js
-
-```
-
-<br>
-
-## Array Challenge - Intro <a id='76'></a>
-
-- index.html (same template id=55)
-- app.js
-
-```js
-
-```
-
-<br>
-
-## Array Challenge - Setup Data <a id='77'></a>
-
-<br>
-
-## Array Challenge - Multiple Files <a id='78'></a>
-
-<br>
-
-## Array Challenge - Map <a id='79'></a>
-
-<br>
-
-## Array Challenge - Filter <a id='80'></a>
-
-<br>
-
-## Array Challenge - Filter Alternative Syntax <a id='81'></a>
-
-<br>
-
-## Array Challenge - Find <a id='82'></a>
-
-<br>
-
-## Array Challenge - Reduce #1 <a id='83'></a>
-
-<br>
-
-## Square Bracket Notation <a id='84'></a>
-
-<br>
-
-## Array Challenge - Reduce #2 <a id='85'></a>
-
-<br>
-
-## Math Object <a id='86'></a>
-
-<br>
-
-## Date Object <a id='87'></a>
 
 <br>
