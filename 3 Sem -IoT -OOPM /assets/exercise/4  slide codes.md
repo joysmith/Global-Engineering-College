@@ -1,0 +1,572 @@
+
+#### How to Create a simple class
+
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+// How to create class
+class Pen {
+    // class member variable
+private:
+    string color;
+    int price;
+
+    // class member function 
+public:
+    
+    void write() {
+        cout << "Pen class working";
+    }
+
+
+};
+
+int main() {
+    // How to create an instance/object of class
+    Pen blackPen;
+    blackPen.write();
+    return 0;
+}
+```
+
+<br>
+<br>
+
+
+#### How to create getter and setter function
+
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+// How to create class
+class Pen {
+    // class member variable
+private:
+    string color;
+    int price;
+
+    // class member function
+public:
+    // setters function
+    void setColor(string mcolor) {
+        color = mcolor;
+    }
+
+    void setPrice(int mPrice) {
+        price = mPrice;
+    }
+
+    // getter function
+    string getColor() {
+        return color;
+    }
+
+    int getPrice() {
+        return price;
+    }
+
+};
+
+int main() {
+    // How to create an instance/object of class
+    Pen blackPen;
+
+    blackPen.setColor("Black");
+    blackPen.setPrice(120);
+
+    cout << blackPen.getColor() << endl << blackPen.getPrice() << endl;
+    return 0;
+}
+```
+
+
+<br>
+<br>
+
+#### How to create constructor function in a simple class
+
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Pen {
+private:
+    string color;
+    int price;
+
+public:
+    
+    Pen(string mcolor, int mprice) {
+        color = mcolor;
+        price = mprice;
+    }
+
+    string getColor() {return color;}
+    int getPrice() {return price;}
+
+    void setColor(string mcolor) {color = mcolor;}
+    void setPrice(int mprice) {price = mprice;}
+
+};
+
+int main() {
+    Pen blackPen("black", 120);
+
+
+
+
+    return 0;
+}
+```
+
+<br>
+<br>
+
+#### How to perform constructor overloading -Polymorphism
+
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Pen {
+private:
+    string color;
+    int price;
+
+public:
+    // Default constructor, Constructor function  with no input
+    Pen() {
+        cout << "default constructor" << endl;
+    }
+
+    // Constructor function  with single input
+    Pen(string mcolor) {
+        color = mcolor;
+        cout << "single parameter constructor" << endl;
+    }
+
+    // Constructor function with 2 inputs 
+    Pen(string mcolor, int mprice) {
+        color = mcolor;
+        price = mprice;
+        cout << "two parameter constructor" << endl;
+    }
+
+    // getter functions
+    string getColor() {return color;}
+    int getPrice() {return price;}
+
+    // setter function
+    void setColor(string mcolor) {color = mcolor;}
+    void setPrice(int mprice) {price = mprice;}
+
+};
+
+int main() {
+    Pen redPen;
+    Pen blackPen("black", 120);
+    Pen bluePen("blue");
+    
+    return 0;
+}
+```
+
+
+<br>
+<br>
+
+
+
+#### Area of rect and perimeter
+```cpp
+#include <iostream>
+using namespace std;
+
+class Rectangle {
+private:
+    double length;
+    double width;
+
+public:
+
+    // Area = length x width
+    double getArea(double mlength, double mwidth) {
+        length = mlength;
+        width = mwidth;
+        return length * width;
+    }
+
+
+    // Perimeter = 2 x (length + width)
+    double getPerimeter(double mlength, double mwidth) {
+        length = mlength;
+        width = mwidth;
+        return 2 * (length + width);
+    }
+
+};
+
+int main() {
+    double l, w, area, perimeter;
+    cout << "Enter length of rectangle: ";
+    cin >> l;
+    cout << "Enter width of rectangle: ";
+    cin >> w;
+
+    Rectangle r;
+    area = r.getArea(l, w);
+    perimeter = r.getPerimeter(l, w);
+
+    cout << "area of rect " << area << endl;
+    cout << "perimeter of rect " << perimeter << endl;
+
+    return 0;
+}
+
+// Enter length of rectangle: 4
+// Enter width of rectangle: 5
+// area of rect 20
+// perimeter of rect 18
+```
+
+
+### Inheritance
+
+```cpp
+
+#include <iostream>
+using namespace std;
+
+class Pen {
+protected:
+    int price;
+public:
+    void showBasePen() {
+        cout << "Base Class" << endl;
+    }
+};
+
+class MagicPen : public Pen {   // single inheritance
+public:
+    void showMagicPen() {
+        cout << "Derived Class" << endl;
+    }
+
+    void setPrice(int p) {
+        price = p;       // allowed: derived class can use protected member
+    }
+
+    void showPrice() {
+        cout << "Price: " << price << endl;
+    }
+};
+
+int main() {
+    MagicPen obj;
+    obj.showBasePen();
+    obj.showMagicPen();
+    obj.setPrice(100);   // instead of obj.price = 100;
+    obj.showPrice();
+    return 0;
+}
+
+
+```
+
+<br>
+<br>
+
+### Function Overloading
+
+```cpp
+// Slide 5: Function Overloading
+#include <iostream>
+using namespace std;
+
+int add(int a, int b)
+{ return a + b; }
+
+double add(double a, double b)
+{ return a + b; }
+
+int add(int a, int b, int c)
+{ return a + b + c; }
+
+int main() {
+  cout << add(2, 3);     // 5
+  cout << add(2.5, 1.5); // 4
+  cout << add(1, 2, 3);  // 6
+}
+
+```
+
+
+<br>
+<br>
+
+
+
+### Operator overloading
+
+
+When an operator is overloaded with multiple jobs, it is know as operator overloading
+
+- It is a way to implement compile time polymorphism
+
+#### Rules to remember
+- Any symbol can be used as function name
+- If it is a valid operator in C language
+- If it is preceded by operator keyword
+- You can not overload sizeof and ? : operator
+
+```cpp
+// Slide 6: Operator Overloading
+// Program: add two complex numbers using an overloaded + operator
+#include <iostream>
+using namespace std;
+
+class Complex {
+  int re, im;                  // real part and imaginary part (private)
+
+public:
+  Complex(int r=0, int i=0)    // constructor with default values 0
+  { re = r; im = i; }
+
+  // Overload + : called as a.operator+(b)
+  Complex operator+(Complex c) {
+    return Complex(re+c.re, im+c.im); // new object = sum of both parts
+  }
+
+  void show()                  // print in the form re+imi
+  { cout << re << "+" << im << "i"; }
+};
+
+int main() {
+  Complex a(2,3), b(1,4);      // a = 2+3i, b = 1+4i
+  Complex c = a + b;           // compiler converts to a.operator+(b)
+  c.show();                    // Output: 3+7i
+  return 0;
+}
+
+```
+
+or 
+
+```cpp
+#include<iostream>
+using namespace std;
+
+class Complex{
+private:
+    int a;
+    int b;
+
+public:
+    void setData(int x, int y){
+        a = x;
+        b = y;
+    }
+
+    void showData(){
+        cout << a << " " << b << endl;
+    }
+
+    // how to use preexisting operator name for function naming
+    Complex operator +( Complex c){
+        Complex temp;
+        temp.a = a + c.a;
+        temp.b = b + c.b;
+        return(temp);
+    }
+};
+
+
+int main(){
+    Complex c1, c2, c3;
+    c1.setData(3, 4);
+    c2.setData(5, 6);
+
+    // won't work compiler don't know the definition
+    // c3 = c1 + c2;
+
+    // Approach 1: can be written as
+    c3 = c1.operator + (c2);
+
+    // Approach 2: can be written as
+     // c1 call add function and passes c2 as argument, then what returns by + is assigned to c3
+    c3 = c1 + c2;
+
+    c3.showData();
+
+    return 0;
+}
+
+// Binary operator overloading
+// c3 = c1 + c2
+// here c1 is the caller object
+```
+
+<br>
+<br>
+
+
+### Method Overriding
+
+```cpp
+// Slide 7: Method Overriding
+#include <iostream>
+using namespace std;
+
+class Animal {
+public:
+  void sound()
+  { cout << "Animal sound"; }
+};
+
+class Dog : public Animal {
+public:
+  void sound()          // overrides
+  { cout << "Dog barks"; }
+};
+
+int main() {
+  Dog d;
+  d.sound();   // Dog barks
+}
+```
+
+
+<br>
+<br>
+
+
+### Virtual Function
+
+```cpp
+
+// Slide 10: Virtual Function
+// Program: run-time polymorphism using a virtual function
+#include <iostream>
+using namespace std;
+
+class Animal {                 // base class
+public:
+  virtual void sound()         // virtual: call is decided at run time
+  { cout << "Animal sound"; }
+};
+
+class Dog : public Animal {    // derived class (inherits Animal)
+public:
+  void sound()                 // overrides Animal::sound()
+  { cout << "Dog barks"; }     // same name, same parameters
+};
+
+int main() {
+  Dog d;                       // derived class object
+  Animal &r = d;               // base class reference refers to a Dog object
+  r.sound();                   // object is Dog, so Dog::sound() runs
+                               // Output: Dog barks  (late binding)
+                               // Without 'virtual': Animal sound (early binding)
+  return 0;
+}
+```
+
+<br>
+<br>
+
+
+
+### Pure Virtual Function & Abstract Class
+
+```cpp
+// Slide 12: Pure Virtual Function & Abstract Class
+#include <iostream>
+using namespace std;
+
+class Shape {                  // abstract class
+public:
+  virtual void draw() = 0;     // pure virtual function (no body)
+};
+
+class Circle : public Shape {  // derived class
+public:
+  void draw()                  // must override draw()
+  { cout << "Drawing Circle"; }
+};
+
+int main() {
+  // Shape s;                  // Error: cannot create object of abstract class
+  Circle c;                    // object of derived class
+  Shape &s = c;                // base reference refers to Circle
+  s.draw();                    // Output: Drawing Circle
+  return 0;
+}
+```
+
+
+<br>
+<br>
+
+### Friend function
+
+```cpp
+
+// Slide 14: Friend Function
+// Program: a non-member function accessing private data using friend
+#include <iostream>
+using namespace std;
+
+class Box {
+  int len;                     // private data member
+public:
+  Box(int l) { len = l; }      // constructor sets len
+  friend void show(Box b);     // show() is a friend: it can access private len
+};
+
+void show(Box b) {             // normal function, NOT a member of Box
+  cout << b.len;               // allowed only because show() is a friend
+}                              // (no Box:: and no 'friend' keyword here)
+
+int main() {
+  Box b(10);                   // object with len = 10
+  show(b);                     // called like a normal function, not b.show()
+                               // Output: 10
+  return 0;
+}
+```
+
+<br>
+<br>
+
+### Static
+
+```cpp
+
+// Slide 16: Static Data Member & Static Member Function
+// Program: count how many Student objects are created
+#include <iostream>
+using namespace std;
+
+class Student {
+  static int count;            // static data member: ONE copy shared by all objects
+public:
+  Student() { count++; }       // constructor: runs for every new object, adds 1
+  static void show()           // static function: can use only static members
+  { cout << count; }           // (it has no 'this' pointer)
+};
+
+int Student::count = 0;        // static member must be defined outside the class
+
+int main() {
+  Student s1, s2, s3;          // 3 objects -> constructor runs 3 times -> count = 3
+  Student::show();             // called using class name, no object needed
+                               // Output: 3
+  return 0;
+}
+```
