@@ -1,5 +1,5 @@
 
-#### How to Create a simple class
+#### 01 How to Create a simple class
 
 ```cpp
 #include <iostream>
@@ -35,7 +35,7 @@ int main() {
 <br>
 
 
-#### How to create getter and setter function
+#### 02 How to create getter and setter function
 
 ```cpp
 #include <iostream>
@@ -87,7 +87,7 @@ int main() {
 <br>
 <br>
 
-#### How to create constructor function in a simple class
+#### 03 How to create constructor function in a simple class
 
 ```cpp
 #include <iostream>
@@ -127,7 +127,7 @@ int main() {
 <br>
 <br>
 
-#### How to perform constructor overloading -Polymorphism
+#### 04 How to perform constructor overloading -Polymorphism
 
 ```cpp
 #include <iostream>
@@ -183,7 +183,7 @@ int main() {
 
 
 
-#### Area of rect and perimeter
+#### 05 Area of rect and perimeter
 ```cpp
 #include <iostream>
 using namespace std;
@@ -236,7 +236,7 @@ int main() {
 ```
 
 
-### Inheritance
+#### 06 Inheritance
 
 ```cpp
 
@@ -282,7 +282,7 @@ int main() {
 <br>
 <br>
 
-### Function Overloading
+#### 07 Function Overloading
 
 ```cpp
 // Slide 5: Function Overloading
@@ -312,7 +312,7 @@ int main() {
 
 
 
-### Operator overloading
+#### 08 Operator overloading
 
 
 When an operator is overloaded with multiple jobs, it is know as operator overloading
@@ -416,7 +416,7 @@ int main(){
 <br>
 
 
-### Method Overriding
+#### 09 Method Overriding
 
 ```cpp
 // Slide 7: Method Overriding
@@ -446,7 +446,7 @@ int main() {
 <br>
 
 
-### Virtual Function
+#### 10 Virtual Function
 
 ```cpp
 
@@ -482,7 +482,7 @@ int main() {
 
 
 
-### Pure Virtual Function & Abstract Class
+#### 11 Pure Virtual Function & Abstract Class
 
 ```cpp
 // Slide 12: Pure Virtual Function & Abstract Class
@@ -513,7 +513,7 @@ int main() {
 <br>
 <br>
 
-### Friend function
+#### 12 Friend function
 
 ```cpp
 
@@ -544,7 +544,7 @@ int main() {
 <br>
 <br>
 
-### Static
+#### 13 Static
 
 ```cpp
 
