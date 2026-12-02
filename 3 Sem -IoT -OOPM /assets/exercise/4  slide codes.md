@@ -570,3 +570,97 @@ int main() {
   return 0;
 }
 ```
+
+
+#### 14 Passing Arguments by Value or Reference
+
+Passing Arguments by Value
+
+
+```cpp
+#include <iostream>
+using namespace std;
+
+double increasePrice(double price){
+    price = price * 1.2;
+// price *= 1.2;
+    return price;
+}
+
+
+int main() {
+    double price = 100;
+
+// copy of price-value is passed to function which would use memory
+    price = increasePrice(price);
+    cout << price;
+    return 0;
+}
+
+
+/* output
+120
+*/
+
+```
+
+<br>
+
+##### Passing Arguments by Reference
+
+When we have large no. of data for processing, copy by value is bit expensive in term of memory so we pass by reference i.e location of memory
+
+```cpp
+
+#include <iostream>
+using namespace std;
+
+// &: a reference or address operator
+void increasePrice(double& price){
+    price = price * 1.2;
+// price *= 1.2;
+}
+
+
+int main() {
+    double price = 100;
+
+// ref of price-value is passed to function which won't use memory
+    increasePrice(price);
+    cout << price;
+    return 0;
+}
+
+
+/* output
+120
+*/
+
+```
+
+another example Second example passing arguments by Reference
+
+```cpp
+#include <iostream>
+using namespace std;
+
+// &: a reference or address operator
+void greet(string& name){
+    cout << "Hello " << name;
+}
+
+
+int main() {
+    string name = "Joy";
+// passing address or references
+    greet(name);
+
+    return 0;
+}
+
+
+
+/* output
+Hello Joy
+*/
+```
