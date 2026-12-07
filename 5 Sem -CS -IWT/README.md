@@ -96,7 +96,7 @@ databasebugs
 1. [Java part 1](https://github.com/joysmith/Global-Engineering-College/tree/main/5%20Sem%20-CS%20-IWT/assets/exercise/Javascript/03%20Javascript%20Basic#16)
 1. [Java part 2](https://github.com/joysmith/Global-Engineering-College/tree/main/5%20Sem%20-CS%20-IWT/assets/exercise/Javascript/04%20javascript%20tutorial%20continue)
 1. [Java part 3](https://github.com/joysmith/Global-Engineering-College/tree/main/5%20Sem%20-CS%20-IWT/assets/exercise/Javascript/05%20DOM)
-
+1. [XNL & PHP](https://github.com/joysmith/Global-Engineering-College/tree/main/5%20Sem%20-CS%20-IWT/assets/exercise/xml%20php)
 
 
 <br>
