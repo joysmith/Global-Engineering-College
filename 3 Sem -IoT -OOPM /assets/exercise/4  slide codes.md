@@ -476,6 +476,59 @@ int main() {
 }
 ```
 
+or
+
+```cpp
+#include <iostream>     // Lets us use cout and endl for printing to the screen
+using namespace std;    // So we can write cout instead of std::cout
+
+// ---------------- Base class ----------------
+class Animal {
+public:                 // Members below can be used from outside the class
+    // 'virtual' means the function to call is chosen at RUNTIME,
+    // based on the real type of the object, not the reference/pointer type.
+    virtual void sound() {
+        cout << "Animal sound" << endl;   // Default behaviour for a generic animal
+    }
+
+    // Virtual destructor: if a derived object (like Dog) is deleted through
+    // an Animal pointer, the Dog destructor runs too. This prevents
+    // resource leaks. It's good practice whenever a class has virtual functions.
+    virtual ~Animal() {}
+};
+
+// ---------------- Derived class ----------------
+// 'public Animal' means Dog inherits from Animal (a Dog IS-A Animal).
+// Public members of Animal stay public in Dog.
+class Dog : public Animal {
+public:
+    // This overrides (replaces) Animal's sound() for Dog objects.
+    // 'override' asks the compiler to check that a matching virtual
+    // function really exists in the base class. A typo (e.g. 'Sound')
+    // then causes a compile error instead of a silent bug.
+    void sound() override {
+        cout << "Dog barks" << endl;      // Dog-specific behaviour
+    }
+};
+
+// ---------------- Program starts here ----------------
+int main() {
+    Dog d;              // Create a real Dog object named d
+
+    // r is a reference of type Animal& that refers to the Dog object d.
+    // Static type (what the compiler sees): Animal
+    // Dynamic type (what actually exists): Dog
+    Animal &r = d;
+
+    // Because sound() is virtual, C++ looks at the actual object (Dog)
+    // at runtime, through the vtable, and calls Dog::sound().
+    // Without 'virtual', this would call Animal::sound() instead.
+    r.sound();          // Output: Dog barks
+
+    return 0;           // Tell the operating system the program ended successfully
+}
+```
+
 <br>
 <br>
 
