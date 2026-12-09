@@ -450,30 +450,29 @@ int main() {
 
 ```cpp
 
-// Slide 10: Virtual Function
-// Program: run-time polymorphism using a virtual function
 #include <iostream>
-using namespace std;
+using namespace std;   // fixed: semicolon, not colon
 
-class Animal {                 // base class
+class Animal {
 public:
-  virtual void sound()         // virtual: call is decided at run time
-  { cout << "Animal sound"; }
+    virtual void sound() {
+        cout << "Animal sound" << endl;
+    }
+    virtual ~Animal() {}   // virtual destructor (good practice)
 };
 
-class Dog : public Animal {    // derived class (inherits Animal)
+class Dog : public Animal {
 public:
-  void sound()                 // overrides Animal::sound()
-  { cout << "Dog barks"; }     // same name, same parameters
+    void sound() override {   // 'override' lets the compiler check it
+        cout << "Dog barks" << endl;
+    }
 };
 
 int main() {
-  Dog d;                       // derived class object
-  Animal &r = d;               // base class reference refers to a Dog object
-  r.sound();                   // object is Dog, so Dog::sound() runs
-                               // Output: Dog barks  (late binding)
-                               // Without 'virtual': Animal sound (early binding)
-  return 0;
+    Dog d;
+    Animal &r = d;   // base-class reference to a Dog
+    r.sound();       // Output: Dog barks
+    return 0;
 }
 ```
 
