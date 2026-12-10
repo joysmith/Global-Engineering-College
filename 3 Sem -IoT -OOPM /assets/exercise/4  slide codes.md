@@ -721,7 +721,7 @@ Hello Joy
 <br>
 <br>
 
-### . String functions (string.h / cstring)
+#### 15. String functions (string.h / cstring)
 
 ```cpp
 #include <iostream>
@@ -744,7 +744,7 @@ int main() {
 <br>
 <br>
 
-### 2. C++ string class – creating objects & operators
+#### 16. C++ string class – creating objects & operators
 
 ```cpp
 #include <iostream>
@@ -772,7 +772,7 @@ int main() {
 <br>
 
 
-### 3. string member functions
+#### 17. string member functions
 
 ```cpp
 #include <iostream>
@@ -796,9 +796,9 @@ int main() {
 <br>
 <br>
 
-### Exception Handling
+#### Exception Handling
 
-### 4. Division by zero
+#### 18. Division by zero
 
 ```cpp
 #include <iostream>
@@ -825,7 +825,7 @@ int main() {
 <br>
 <br>
 
-### 5. Evaluate R = z / (x − y) (RGPV June 2023)
+#### 19. Evaluate R = z / (x − y) (RGPV June 2023)
 ```cpp
 #include <iostream>
 using namespace std;
@@ -842,6 +842,241 @@ int main() {
     }
     catch (const char *msg) {
         cout << "Exception: " << msg;
+    }
+    return 0;
+}
+```
+
+<br>
+<br>
+
+#### 20. Throw an exception for a negative number (RGPV June 2025)
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int num;
+    cout << "Enter a number: ";
+    cin >> num;
+    try {
+        if (num < 0)
+            throw num;
+        cout << "You entered " << num;
+    }
+    catch (int n) {
+        cout << n << " is negative!";
+    }
+    return 0;
+}
+```
+
+<br>
+<br>
+
+#### 21. Multiple catch & catch-all
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int ch;
+    cout << "Enter choice (1-3): ";
+    cin >> ch;
+    try {
+        if (ch == 1) throw 10;      // int
+        if (ch == 2) throw 'A';     // char
+        if (ch == 3) throw 2.5;     // double
+        cout << "No exception";
+    }
+    catch (int i)  { cout << "int caught: " << i; }
+    catch (char c) { cout << "char caught: " << c; }
+    catch (...)    { cout << "other caught"; }   // catch-all, always last
+    return 0;
+}
+```
+
+#### Multithreading
+#### 22. Creating a thread using a function
+
+```cpp
+#include <iostream>
+#include <thread>
+using namespace std;
+
+void task() {
+    for (int i = 1; i <= 3; i++)
+        cout << "Child " << i << endl;
+}
+
+int main() {
+    thread t(task);     // thread starts
+    t.join();           // wait for it to finish
+    return 0;
+}
+```
+
+
+#### 23. Creating a thread using a class (function object)
+
+```cpp
+#include <iostream>
+#include <thread>
+using namespace std;
+
+class MyTask {
+public:
+    void operator()() {
+        cout << "Running" << endl;
+    }
+};
+
+int main() {
+    MyTask obj;
+    thread t(obj);      // thread starts
+    t.join();
+    return 0;
+}
+```
+
+<br>
+<br>
+
+
+#### 24. Thread synchronization using mutex
+
+```cpp
+#include <iostream>
+#include <thread>
+#include <mutex>
+using namespace std;
+
+mutex m;
+int balance = 1000;
+
+void withdraw(int amt) {
+    m.lock();                   // only one thread at a time
+    balance = balance - amt;
+    m.unlock();
+}
+
+int main() {
+    thread t1(withdraw, 200);
+    thread t2(withdraw, 300);
+    t1.join();
+    t2.join();
+    cout << "Balance = " << balance;
+    return 0;
+}
+
+```
+
+#### Data Collections
+#### 25. vector and map
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <map>
+using namespace std;
+
+int main() {
+    vector<int> marks = {70, 85, 90};
+    marks.push_back(60);              // add at end
+    for (int m : marks)
+        cout << m << " ";
+
+    map<int, string> student;
+    student[101] = "Amit";            // key -> value
+    student[102] = "Neha";
+    cout << "\n" << student[102];
+    cout << "\nSize: " << marks.size();
+    return 0;
+}
+
+```
+
+#### Case Studies
+#### 26. ATM system
+
+```cpp
+#include <iostream>
+using namespace std;
+
+class Account {
+    int pin;
+    float balance;
+public:
+    Account(int p, float b) { pin = p; balance = b; }
+    bool verify(int p) { return p == pin; }
+    void deposit(float amt) { balance += amt; }
+    void withdraw(float amt) {
+        if (amt > balance)
+            throw "Insufficient balance";
+        balance -= amt;
+    }
+    float getBalance() { return balance; }
+};
+
+int main() {
+    Account acc(1234, 5000);
+    try {
+        if (!acc.verify(1234))
+            throw "Wrong PIN";
+        acc.withdraw(7000);
+    }
+    catch (const char *msg) {
+        cout << msg;
+    }
+    return 0;
+}
+```
+
+
+#### 27. Library Management System
+
+```cpp
+#include <iostream>
+#include <string>
+#include <vector>
+using namespace std;
+
+class Book {
+public:
+    int id;
+    string title;
+    bool issued;
+    Book(int i, string t) { id = i; title = t; issued = false; }
+};
+
+class Library {
+    vector<Book> books;               // collection
+public:
+    void addBook(Book b) { books.push_back(b); }
+    void issueBook(int id) {
+        for (Book &b : books)
+            if (b.id == id) {
+                if (b.issued)
+                    throw "Already issued";
+                b.issued = true;
+                cout << b.title << " issued\n";
+                return;
+            }
+        throw "Invalid Book ID";
+    }
+};
+
+int main() {
+    Library lib;
+    lib.addBook(Book(1, "OOPM"));
+    try {
+        lib.issueBook(1);
+        lib.issueBook(1);             // same book again
+    }
+    catch (const char *m) {
+        cout << m;
     }
     return 0;
 }
