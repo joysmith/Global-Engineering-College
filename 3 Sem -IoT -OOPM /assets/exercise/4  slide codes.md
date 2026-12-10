@@ -716,3 +716,133 @@ int main() {
 Hello Joy
 */
 ```
+
+
+<br>
+<br>
+
+### . String functions (string.h / cstring)
+
+```cpp
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+int main() {
+    char s1[30] = "Hello";
+    char s2[] = "World";
+
+    cout << strlen(s1) << endl;     // length of s1
+    strcat(s1, s2);                 // s1 = HelloWorld
+    cout << s1 << endl;
+    strcpy(s2, "Hi");               // s2 = Hi
+    cout << strcmp("abc", "abc");   // 0 means equal
+    return 0;
+}
+```
+
+<br>
+<br>
+
+### 2. C++ string class – creating objects & operators
+
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string s1;            // empty string
+    string s2("xyz");     // one-argument constructor
+    string s3 = "OOP";    // initialize
+    s1 = s3;              // assignment
+    s2 = s1 + " Unit";    // concatenation
+    s2 += "-5";           // append
+
+    cout << "s1 = " << s1 << endl;
+    cout << "s2 = " << s2 << endl;
+    if (s1 == s3)         // comparison
+        cout << "s1 and s3 are equal" << endl;
+    cout << "First char of s2: " << s2[0] << endl;   // subscript
+    return 0;
+}
+```
+
+<br>
+<br>
+
+
+### 3. string member functions
+
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string s1 = "OOPM";
+    string s3 = s1 + " Unit 5";
+
+    cout << s3 << endl;
+    cout << s3.length() << endl;   // number of characters
+    s3.insert(4, "!");             // OOPM! Unit 5
+    cout << s3.find("Unit");       // position of "Unit"
+    if (s1 == "OOPM")
+        cout << " Equal";
+    return 0;
+}
+```
+
+<br>
+<br>
+
+### Exception Handling
+
+### 4. Division by zero
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a, b;
+    cout << "Enter a and b: ";
+    cin >> a >> b;
+    try {
+        if (b == 0)
+            throw b;              // throw exception
+        cout << "Result = " << a / b;
+    }
+    catch (int x) {               // catch exception
+        cout << "Error: Division by zero";
+    }
+    cout << "\nEND";
+    return 0;
+}
+
+```
+
+<br>
+<br>
+
+### 5. Evaluate R = z / (x − y) (RGPV June 2023)
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    float x, y, z, R;
+    cout << "Enter x, y, z: ";
+    cin >> x >> y >> z;
+    try {
+        if (x - y == 0)
+            throw "Division by zero!";
+        R = z / (x - y);
+        cout << "R = " << R;
+    }
+    catch (const char *msg) {
+        cout << "Exception: " << msg;
+    }
+    return 0;
+}
+```
