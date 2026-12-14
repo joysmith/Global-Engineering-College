@@ -1,6 +1,6 @@
 # Unit 5: PHP and MySQL (25 Exercises)
 
-Exercises from basic to important. **Part A (1–14)** is plain SQL: copy one block into any online MySQL compiler (OneCompiler MySQL, DB Fiddle with MySQL 8) and click Run. Every block builds its own table, so it runs by itself. **Part B (15–25)** is PHP with MySQL: run it in XAMPP or WAMP, because online PHP compilers have no MySQL server.
+Exercises from basic to important. **Part A (1–14)** is plain SQL: copy one block into any online MySQL compiler (exercises 1–3 need XAMPP, because online sites block creating and deleting databases) (OneCompiler MySQL, DB Fiddle with MySQL 8) and click Run. Every block builds its own table, so it runs by itself. **Part B (15–25)** is PHP with MySQL: run it in XAMPP or WAMP, because online PHP compilers have no MySQL server.
 
 > All code was tested on PHP 8.3 with MariaDB 10.11 (MySQL compatible).
 
@@ -33,7 +33,7 @@ Exercises from basic to important. **Part A (1–14)** is plain SQL: copy one bl
 
 ## 1. Create Database
 
-Some online compilers block this; if so, run it in XAMPP (phpMyAdmin, SQL tab).
+Run this in XAMPP. Online compilers do not allow creating databases.
 
 ```sql
 -- Make a new database named college
@@ -44,12 +44,26 @@ CREATE DATABASE IF NOT EXISTS college;
 SHOW DATABASES;
 ```
 
-▶ **[Run online on OneCompiler](https://onecompiler.com/mysql)** (or [myCompiler](https://www.mycompiler.io/online-mysql-editor)): copy the code above, paste it, click **Run**.  
-_If the site blocks database commands, run this one in XAMPP: phpMyAdmin → SQL tab._
+▶ **Run in XAMPP:** open **[http://localhost/phpmyadmin](http://localhost/phpmyadmin)** → **SQL** tab, paste, click **Go**.
+
+**Online version** (runs on OneCompiler):
+
+```sql
+-- Online compilers give you ONE ready-made database.
+-- Creating a new one is blocked (error 1044 Access denied),
+-- so online we can only look at what exists.
+
+-- List the databases you can access
+SHOW DATABASES;
+```
+
+▶ **[Run online on OneCompiler](https://onecompiler.com/mysql)** (or [myCompiler](https://www.mycompiler.io/online-mysql-editor)): copy the code above, paste it, click **Run**.
 
 ---
 
 ## 2. Select a Database
+
+Run this in XAMPP. Online compilers do not allow creating databases.
 
 ```sql
 -- Make sure the database exists
@@ -62,14 +76,28 @@ USE college;
 SELECT DATABASE() AS current_db;
 ```
 
-▶ **[Run online on OneCompiler](https://onecompiler.com/mysql)** (or [myCompiler](https://www.mycompiler.io/online-mysql-editor)): copy the code above, paste it, click **Run**.  
-_If the site blocks database commands, run this one in XAMPP: phpMyAdmin → SQL tab._
+▶ **Run in XAMPP:** open **[http://localhost/phpmyadmin](http://localhost/phpmyadmin)** → **SQL** tab, paste, click **Go**.
+
+**Online version** (runs on OneCompiler):
+
+```sql
+-- Online, a database is already selected for you.
+-- DATABASE() tells you its name
+SELECT DATABASE() AS current_db;
+
+-- Tables you make now are stored in that database
+DROP TABLE IF EXISTS demo;
+CREATE TABLE demo (id INT);
+SHOW TABLES;
+```
+
+▶ **[Run online on OneCompiler](https://onecompiler.com/mysql)** (or [myCompiler](https://www.mycompiler.io/online-mysql-editor)): copy the code above, paste it, click **Run**.
 
 ---
 
 ## 3. Delete a Database
 
-DROP DATABASE removes every table inside it. There is no undo.
+Run this in XAMPP. DROP DATABASE removes every table inside it. There is no undo.
 
 ```sql
 -- Make a test database and list all databases
@@ -83,8 +111,7 @@ DROP DATABASE temp_db;
 SHOW DATABASES;
 ```
 
-▶ **[Run online on OneCompiler](https://onecompiler.com/mysql)** (or [myCompiler](https://www.mycompiler.io/online-mysql-editor)): copy the code above, paste it, click **Run**.  
-_If the site blocks database commands, run this one in XAMPP: phpMyAdmin → SQL tab._
+▶ **Run in XAMPP:** open **[http://localhost/phpmyadmin](http://localhost/phpmyadmin)** → **SQL** tab, paste, click **Go**.
 
 ---
 
